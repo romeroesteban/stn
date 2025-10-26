@@ -12,25 +12,34 @@ import os
 import time
 from pathlib import Path
 from shutil import move
+import pandas as pd
+from datetime import datetime
 
+# =========================
+# INICIO DRIVER (modo visible)
+# =========================
 
-# Configuración
-CHROMEDRIVER_PATH = "/usr/local/bin/chromedriver"  # Asegúrate que es el nuevo
-DELEGACION = "Jalisco"
-NOTARIO = "FONSECA RODRIGUEZ J FELIX"
+DELEGACION = input("Delegación: ").strip()
+NOTARIO = input("Notario: ").strip()
+URL_LOGIN = "https://titulacion.infonavit.org.mx/gestionnotarialarq-web/login/ini"
+NOMBRE_ARCHIVO = f"consulta_guias_{datetime.now().strftime('%Y%m%d_%H%M%S')}.xlsx"
 
 # Configurar el driver de Chrome (modo visible, sin headless)
 options = webdriver.ChromeOptions()
-options.add_argument("--start-maximized")  # Abrir ventana maximizada
+options.add_argument("--start-maximized")
 driver = webdriver.Chrome(options=options)
-wait = WebDriverWait(driver, 15)
-driver.get("https://titulacion.infonavit.org.mx/gestionnotarialarq-web/login/ini")
+wait = WebDriverWait(driver, 20)
 
-print("[!] Por favor, inicia sesión manualmente en la página.")
+driver.get(URL_LOGIN)
+print("[!] Inicia sesión manualmente.")
 input("[✓] Una vez hayas iniciado sesión y estés en la pantalla principal, presiona Enter para continuar...")
 
 wait = WebDriverWait(driver, 15)
 actions = ActionChains(driver)
+
+# =========================
+# HELPERS
+# =========================
 
 def renombrar_ultimo_excel(id_guia, downloads_folder="/Users/romero/Downloads"):
     tiempo_inicio = time.time()
